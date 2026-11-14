@@ -4,35 +4,72 @@ public class ReversePairsOfaLinkedList
 {
     public static void main(String[] args)
     {
-        LinkedList x = new LinkedListReversePairs();
-        LinkedListReversePairs obj = (LinkedListReversePairs)x;
-        obj.insertAtBeginning(40);
-        obj.insertAtBeginning(30);
-        obj.insertAtBeginning(20);
-        obj.insertAtBeginning(10);
+        LinkedListReversePairs obj = new LinkedListReversePairs();
+        obj.add(10);
+        obj.add(20);
+        obj.add(30);
+        obj.add(40);
 
         obj.reversePairs();
 
         obj.display();
     }
 }
-class Node3 extends Node {
-   // int data;
-    //Node next;
+class Node3 {
+    int data;
+    Node3 next;
     Node3(int data)
     {
-        super(data);
+        this.data = data;
     }
 }
-class LinkedListReversePairs extends LinkedList
+class LinkedListReversePairs
 {
-    void reversePairs()  //in progress
+    Node3 head = null;
+    void add(int val)
     {
-        Node curr = head;
-        Node prev = null;
+        Node3 nn = new Node3(val);
+        if(head == null)
+        {
+            head = nn;
+            return;
+        }
+        Node3 curr = head;
+        while(curr.next != null)
+        {
+            curr = curr.next;
+        }
+        curr.next = nn;
+    }
+    Node3 reversePairs()  //in progress
+    {
+        Node3 dummy = new Node3(0);
+        Node3 prev = dummy;
+        dummy.next = head;
+
+        //we need two nodes for swap pairs
+        while(prev.next != null && prev.next.next != null)
+        {
+            Node3 first = prev.next;
+            Node3 second = prev.next.next;
+
+            first.next = second.next;
+            second.next = first;
+            prev.next = second;
+
+            prev = first;
+
+            head = dummy.next;  //change the head
+        }
+       return head;
+    }
+    void display()
+    {
+        Node3 curr = head;
         while(curr != null)
         {
-
+            System.out.print(curr.data + " ");
+            curr= curr.next;
         }
     }
 }
