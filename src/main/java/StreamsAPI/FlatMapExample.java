@@ -13,8 +13,8 @@ public class FlatMapExample
         l.add(Arrays.asList(3,4));
 
         l.stream()
-                //.flatMap(n -> n.stream())
-                //.flatMap(Collection::stream)
+                .flatMap(n -> n.stream())
+//                .flatMap(Collection::stream)
                 .forEach(System.out::println);
 
     }

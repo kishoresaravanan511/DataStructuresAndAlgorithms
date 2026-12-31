@@ -21,6 +21,5 @@ public class UniqueElements
                 .forEach(n -> System.out.println(n));
                 //.count();  //return type is long
                 //.reduce(1,(a,b) -> a*b);
-
     }
 }

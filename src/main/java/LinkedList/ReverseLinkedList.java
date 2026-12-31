@@ -15,7 +15,6 @@ public class ReverseLinkedList {
 
         System.out.println("\n\n"+"reversed one: ");
         x.display();
-
     }
 }
 class Node2

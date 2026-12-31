@@ -12,6 +12,6 @@ public class NumbersGreaterThanK {
 
         l.stream()
                 .filter(n -> n.length() > k)
-                .forEach(System.out::println);
+                .forEach(n->System.out.println());
     }
 }

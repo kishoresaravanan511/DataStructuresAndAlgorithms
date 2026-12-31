@@ -12,9 +12,17 @@ public class FailFastIterators {
 
         while(it.hasNext())
         {
-            System.out.println(it.next());
             //Fail-Fast Iterators...
-            l.add("ashwin");   //ConcurrentModificationException , modifies the structure of Arraylist internally , varying  modCount and expModCount from list and iterators , so it leads to Exception.
+            String s = it.next();
+            if(s.equals("akash"))
+                it.remove();
+//            System.out.println(it.next());
+
+//            l.add("ashwin");   //ConcurrentModificationException , modifies the structure of Arraylist internally , varying  modCount and expModCount from list and iterators , so it leads to Exception.
+        }
+        for(String s : l)
+        {
+            System.out.println(s);
         }
     }
 }
